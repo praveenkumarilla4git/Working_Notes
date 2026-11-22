@@ -292,7 +292,7 @@ cut -d ":" -f1 /etc/passwd
 cut -d ":" -f1,3 /etc/passwd
 
 # 3. Find only the ec2-user entry
-grep "^ec2-user:" /etc/passwd
+grep "ec2-user:" /etc/passwd
 
 Interview question:
 
@@ -317,6 +317,7 @@ grep → Searches for matching text.
 awk → Extracts, filters, calculates, and formats data.
 
 awk 'pattern { action }' filename
+awk -F 'delimiter' 'condition {action}' filename
 
 awk '{print $1}' /etc/passwd
 
@@ -337,6 +338,18 @@ echo "/etc/passwd" | awk -F "/" '{print $NF}'
 awk -F ':' '{print $1}' /etc/passwd
 awk -F ':' '$1 == "ec2-user" {print $0}' /etc/passwd
 output: ec2-user:x:1000:1000:EC2 Default User:/home/ec2-user:/bin/bash
+awk -F ':' '$3 > 500 {print $0}' passwd
+nobody:x:65534:65534:Kernel Overflow User:/:/sbin/nologin
+systemd-oom:x:999:999:systemd Userspace OOM Killer:/:/usr/sbin/nologin
+libstoragemgmt:x:998:998:daemon account for libstoragemgmt:/:/usr/sbin/nologin
+systemd-coredump:x:997:997:systemd Core Dumper:/:/usr/sbin/nologin
+systemd-timesync:x:996:996:systemd Time Synchronization:/:/usr/sbin/nologin
+chrony:x:995:995:chrony system user:/var/lib/chrony:/sbin/nologin
+ec2-instance-connect:x:994:994::/home/ec2-instance-connect:/sbin/nologin
+ec2-user:x:1000:1000:EC2 Default User:/home/ec2-user:/bin/bash
+
+awk -F '/' '$3 == "ec2-user:" {print $5}' passwd
+bash
 
 awk -F 'delimiter' 'condition { action }' filename
 
@@ -363,6 +376,28 @@ tar -czf linux.tar.gz  Linux19.txt devops.txt
 c --> Creating
 z --> .gz format
 f --> file names
+x --> extracts
+t --> list the files
+v --> verbose Show progress/file names
+k --> keep original
+
+Operation					Command
+Create		.tar			tar -cvf file.tar files
+Create		.tar.gz			tar -czvf file.tar.gz files
+Extract .tar	tar -xvf file.tar
+Extract .tar.gz	tar -xzvf file.tar.gz
+List archive contents	tar -tvf file.tar
+List .tar.gz contents	tar -tzvf file.tar.gz
+Compress a single file	gzip file.txt
+Decompress .gz	gunzip file.txt.gz
+
+6. Real-world DevOps use cases
+Where will you use this?
+1. Jenkins: Archive build artifacts after successful pipeline execution.
+2. Linux servers: Compress old application logs to save disk space.
+3. AWS EC2: Package application files before transferring them to another server.
+4. Backup: Create compressed backups of configuration directories.
+5. Deployment: Transfer application packages between environments.
 
 Extension	Meaning	Purpose
 .tar	Tape Archive	Combines multiple files into one archive
@@ -372,6 +407,84 @@ Extension	Meaning	Purpose
 tar → Packs files together.
 gzip → Compresses files to reduce size.
 tar.gz → Packs and compresses files together.
+
+
+[ec2-user@ip-172-31-24-161 ~]$ ls
+Linux19.txt  ai.txt  aws  devops.txt  devsecops.txt  linuz.tar.gz  passwd  sre
+[ec2-user@ip-172-31-24-161 ~]$ mkdir untar
+[ec2-user@ip-172-31-24-161 ~]$ ls
+Linux19.txt  ai.txt  aws  devops.txt  devsecops.txt  linuz.tar.gz  passwd  sre  untar
+[ec2-user@ip-172-31-24-161 ~]$ mv linuz.tar.gz untar/Linux.tar.gz
+[ec2-user@ip-172-31-24-161 ~]$ ls
+Linux19.txt  ai.txt  aws  devops.txt  devsecops.txt  passwd  sre  untar
+[ec2-user@ip-172-31-24-161 ~]$ cd untar/
+[ec2-user@ip-172-31-24-161 untar]$ ls
+Linux.tar.gz
+[ec2-user@ip-172-31-24-161 untar]$ tar -xzf Linux.tar.gz 
+[ec2-user@ip-172-31-24-161 untar]$ ls
+Linux.tar.gz  Linux19.txt  devops.txt
+[ec2-user@ip-172-31-24-161 untar]$ tar -tvzf Linux.tar.gz 
+-rw-r--r-- ec2-user/ec2-user 5926 2026-11-21 02:27 Linux19.txt
+-rw-r--r-- ec2-user/ec2-user    0 2026-11-21 01:41 devops.txt
+
+Command									Purpose
+gzip file.txt							Compress individual file
+gunzip file.txt.gz						Decompress GZIP file
+gzip -k file.txt						Compress and retain original
+zip file.zip file1 file2				Create ZIP archive
+unzip file.zip							Extract ZIP archive
+tar -czvf								Create compressed TAR archive
+tar -xzvf								Extract compressed TAR archive
+
+[ec2-user@ip-172-31-24-161 ~]$ cd ~
+[ec2-user@ip-172-31-24-161 ~]$ gzip -k Linux19.txt
+[ec2-user@ip-172-31-24-161 ~]$ ls -lh Linux19.txt*
+-rw-r--r--. 1 ec2-user ec2-user 5.8K Nov 21 02:27 Linux19.txt
+-rw-r--r--. 1 ec2-user ec2-user 2.0K Nov 21 02:27 Linux19.txt.gz
+[ec2-user@ip-172-31-24-161 ~]$ 
+
+whoami
+pwd
+cd
+cd ..
+id
+uname
+touch
+mkdir
+ls
+cat
+cp
+mv
+rm
+wget
+curl
+head
+tail
+piping
+grep
+cut
+awk
+tar
+history
+echo
+clear
+editors
+cat >
+cat >>
+vi
+
+cut -d ":" -f1 <filename>
+
+
+Hard Link --> ln 
+Points directly to physical disk blocks or data. 
+Soft Link --> ln -s
+
+
+hard_link.txt --> content
+ln original.txt hard_link
+ln -s 
+
 
 
 
