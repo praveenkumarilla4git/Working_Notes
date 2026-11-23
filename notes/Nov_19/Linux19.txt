@@ -486,6 +486,49 @@ ln original.txt hard_link
 ln -s 
 
 
+=======================================================================
+vi devsecops.txt
+i --> INSERT
+Write content/ any changes
+Esc + : wq --> save the file with written content and quit.
+Esc + : q! --> Do not save the changes made in the file.
+
+Search:
+/root
+/<word to search> --> forward search searches the word from top to bottom
+?<word to search> --> backward search searches the word from the bottom to top
+noh --> no highlight
+
+Delete:
+:%d --> delete whole file contents
+:2d --> only deletes 2nd line
+:3,6d --> 3rd line to 6th line will be deleted
+dd --> delete the line on which the cursor is present
+
+substitute:
+:3s/sbin/trivikram/g --> 
+:<line number>s/<word to replace><word to repalce with>/g
+g --> global
+s --> substitute
+:%s/sbin/SBIN --> In any line if there are multiple search words then only the first word is getting replaced and not all occurances in the line are getting replaced.
+:%s/sbin/SBIN/g --> :<all the file content>/<word to search>/<word to replace>/global
+gg --> cursor moves to top line of the file
+shift + g --> cursor moves to bottom line of the file
+u --> undo the changes made
+control + r --> redo the changes which were undo.
+dd --> line gets deleted on which the cursor is present
+yy --> copy the line on which the cursor is present
+pp --> paste that line where the cursor is there
+10p --> ten times paste
+:10 --> meanign cursor moves to line number 10
+
+
+
+
+
+
+
+
 
 
 
