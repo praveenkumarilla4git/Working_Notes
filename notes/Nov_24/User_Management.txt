@@ -1,0 +1,110 @@
+whoami --> gives you the user name.
+2 types users
+ec2-user which means normal user
+root user which means admin user
+$ --> Normal User
+# -- root user or admin user
+how to switch to root user from normal user
+sudo su -
+root user is denoted by #
+/root --> root user's home folder
+if you want to come out of root user and go to normal user just hit 'exit'
+/home/<username>
+/home/ec2-user
+
+===============================================
+-rw-r--r--. 1 ec2-user ec2-user 0 Nov 25 01:47 testing.txt
+file permissions
+===============================================
+users --> humans
+group --> list of humans, a group will have more users
+===============================================
+Company
+CEO --> Chief Executive Officer
+BA --> Business Analyst
+PO --> Product Owner
+Client --> Client requirement
+Developers	--> Develops the software
+Testers		--> Tests the software
+DEV QA SIT PREPROD Prod
+DevOps envs setup
+
+3 groups --> Dev QA DevOps
+Dev Group --> python 3.9; java 21; 
+Reventh user 
+
+File --> CRUD --> Create Read Update Delete
+juniors read
+Associates --> read, update
+Senior --> Create read update
+Team Lead --> CRUD
+
+QA --> 
+Dev --> 
+
+Authentication and Authorization
+Home --> Gate Entry access
+Inside the front room or hall --> Authorized 
+
+user --> one person 
+username password
+username key
+
+who is this user --> dev team, qa team, devops team --> groups
+Authentication --> who are you
+Authorization --> What can you do?
+
+CRUD operations 
+
+kiran karan danish devender 
+intern group --> read --> kiran 
+juniors group or associate group --> read write --> karan
+seniors group ---> read write update
+team leads --> read write update delete
+
+
+so now how we create a user
+root
+ec2-user kiran 
+
+whoami 
+ec2-user
+uid=1000(ec2-user) gid=1000(ec2-user) groups=1000(ec2-user),4(adm),10(wheel),190(systemd-journal)
+user id --> 1000 if the id is less than 1000 all those users are system users expect one nobody 65534
+
+root
+uid=0(root) gid=0(root) groups=0(root)
+
+user creation
+1. useradd
+[ec2-user@ip-172-31-25-174 ~]$ whoami
+ec2-user
+[ec2-user@ip-172-31-25-174 ~]$ useradd kiran
+useradd: Permission denied.
+useradd: cannot lock /etc/passwd; try again later.
+[ec2-user@ip-172-31-25-174 ~]$ 
+[root@ip-172-31-25-174 ~]# whoami
+root
+[root@ip-172-31-25-174 ~]# useradd kiran
+[root@ip-172-31-25-174 ~]# cat /etc/passwd
+id
+kiran:x:1001:1001::/home/kiran:/bin/bash
+[ec2-user@ip-172-31-25-174 ~]$ id
+uid=1000(ec2-user) gid=1000(ec2-user) groups=1000(ec2-user),4(adm),10(wheel),190(systemd-journal) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+
+group creation
+sudo su -
+groupadd devops
+
+cat /etc/passwd --> user information
+cat /etc/group
+
+kiran:x:1001:
+devops:x:1002:
+
+when user is created a default group on his name will be created (kiran)
+groupadd --> a group is created
+to list them all you can cat /etc/group
+usermod -g devops kiran
+kiran:x:1001:
+devops:x:1002: 
