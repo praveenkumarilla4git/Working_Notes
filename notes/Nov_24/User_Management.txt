@@ -97,7 +97,7 @@ sudo su -
 groupadd devops
 
 cat /etc/passwd --> user information
-cat /etc/group
+cat /etc/group  --> group information
 
 kiran:x:1001:
 devops:x:1002:
@@ -105,6 +105,60 @@ devops:x:1002:
 when user is created a default group on his name will be created (kiran)
 groupadd --> a group is created
 to list them all you can cat /etc/group
+
+To add a new user or any user to any group:
 usermod -g devops kiran
 kiran:x:1001:
 devops:x:1002: 
+
+
+usermod -g devops kiran
+[root@ip-172-31-26-214 ~]# id kiran
+uid=1001(kiran) gid=1002(devops) groups=1002(devops)
+[root@ip-172-31-26-214 ~]# 
+
+add new groups dev and qa:
+kiran:x:1001:
+devops:x:1002:
+dev:x:1003:
+qa:x:1004:
+
+id kiran
+uid=1001(kiran) gid=1002(devops) groups=1002(devops)
+usermod -aG dev kiran
+
+passwd <user-name> 
+passwd kiran
+devops123
+
+now when kiran tries to login with the command:  ssh kiran@52.54.92.53
+it will throw an error permission denied
+
+From bash (or any ssh client)
+An SSH client is a software application installed on your local computer that allows you to securely connect to, control, and transfer files with a remote computer (an SSH server) over an encrypted network connection
+
+Linux will allow only ssh keybased authentication by default.
+Linux will not allow ssh password authentication by default. You have to set it.
+
+So we have configure/set the ssh settings so that it will accept password
+
+
+we have to configure the below file to accept user-password authentication
+/etc/ssh/sshd_config/
+
+go to the above line in vi editor
+vi /etc/ssh/sshd_config/
+line number 65
+PasswordAuthentication no
+insert mode in line 65 make the 
+PasswordAuthentication yes
+and esc : wq
+to test that the file do not have any errors we need to test it because it is very important system file
+sshd -t
+it should not give any errors
+after making these chages we need to restart systemctl; with that restart the changes we made in sshd will be effective
+systemctl restart sshd
+
+Now kiran can login by using this command
+ ssh kiran@52.54.92.53
+ by given devops123
