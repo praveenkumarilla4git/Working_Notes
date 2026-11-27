@@ -1,0 +1,58 @@
+Laptop --> ssh keygen -f <filename>
+key pair --> public key and private key
+.pub
+.pem
+In aws we will import the public key --> .pub import
+
+public key and private key must match together then only ec2-user can be accessed.
+username and password we have created --> once validated then only kiran is getting the access
+
+===============================================
+
+ec2-user instance
+files which are created across
+they can be accessed by WHOM?
+
+useradd
+groupadd
+kiran filename1.txt
+who can access this filename1.txt?
+
+who has access == Permissions
+1. Read
+2. Write
+3. Execute
+
+drwxr-xr-x. 2 ec2-user ec2-user  6 Nov 27 02:13 testing
+d --> directory
+rwxr-xr-x
+
+-rw-r--r--. 1 ec2-user ec2-user 33 Nov 27 02:11 newfile.txt
+- --> that this is a file.
+rw- --> Owner == 	read 	write	-
+r--	--> Group == 	read 	-		-
+r--	--> Others ==	read 	-		-
+rwx --> read write execute --> Owner
+rwx --> read write execute --> Group
+rwx --> read write execute --> Others
+
+rw-r--r-- --> owner can execute the file? --> no
+chmod u+x newfile.txt
+
+now representing these operations in numbers
+chmod 777 newfile.txt
+
+who has access == Permissions
+1. Read == 4
+2. Write == 2
+3. Execute == 1
+
+1+4+2 = 7		4+2+0 = 6 (rw)		4+0+1 = 5 (rx)		444
+u=7 == rwx
+g=7 == rwx
+o=7 == rwx
+
+4
+u=
+
+
