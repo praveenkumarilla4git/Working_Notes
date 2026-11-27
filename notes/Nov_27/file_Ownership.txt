@@ -1,0 +1,12 @@
+Any File Ownership can be changed by only the admin or root.
+whoami = ec2 user he cannot do file ownership change
+
+Task:
+Create one user kiran
+Create one group devops
+by using ec2-user login 
+create one file file1.txt
+print who is the ownership of the file initially?
+ec2-user file ownership transfer to kiran
+https://www.geeksforgeeks.org/linux-unix/chown-command-in-linux-with-examples/
+https://www.youtube.com/watch?v=wLdZhsb7rCQ 17 mins
