@@ -162,3 +162,167 @@ systemctl restart sshd
 Now kiran can login by using this command
  ssh kiran@52.54.92.53
  by given devops123
+ 
+ steps:
+ Stage 1:
+ Open: 
+ https://console.aws.amazon.com/console/home
+ Go to EC2 service dashboard
+ Click on instances or launch new instances
+ Name --> Linux
+ AMI --> Amazon linux --> Amazon Linux 2023 kernel-6.18 AMI
+ t3.micro
+ Key pair --> batch06keys
+ select relevant security group
+ others set default
+ check everything under free tier
+ pick the public ip form instance summary here: 54.172.62.39
+ 
+ Stage 2:
+ Login to ec2-user
+ we made a key based entry
+ ssh -i batch06keys ec2-user@54.172.62.39
+ whoami --> ec2-user
+ pwd --> /home/ec2-user
+ sudo useradd -m -s /bin/bash kiran
+ *****************
+ sudo --> Runs the command as superuser (root). Creating user accounts modifies system files like /etc/passwd, /etc/shadow, and /home, which normal users cannot do without elevated privileges.
+
+useradd --> Low-level Linux utility used to add a new user account to the system.
+-m -> Create home directory. Automatically creates /home/kiran and copies default skeleton files (like .bashrc and .profile) from /etc/skel into it. Without -m, some distros do not create the home folder automatically.
+
+-s --> Login shell. Specifies which shell program the user gets when they log in.
+
+/bin/bash --> Sets the user's default shell to Bourne Again Shell (bash) instead of a minimal shell like /bin/sh or /usr/sbin/nologin.
+
+kiran --> The username of the new account being created.
+
+*******************************
+sudo passwd kiran
+enter new password: devops123
+retype new password: devops123
+
+verify user kiran
+id kiran
+
+sudo tee /etc/ssh/sshd_config.d/00-password-auth.conf > /dev/null <<'EOF'
+PasswordAuthentication yes
+EOF
+
+
+*********************************************************
+sudo: Runs the write operation with root privileges, which is required to modify system configuration files inside /etc/ssh/.
+
+tee /etc/ssh/sshd_config.d/00-password-auth.conf: Reads lines from standard input and writes them to /etc/ssh/sshd_config.d/00-password-auth.conf (creating the file if it does not exist). Files in sshd_config.d/ are loaded by the SSH daemon (sshd) alongside or overriding settings in /etc/ssh/sshd_config, and the 00- prefix gives it early ordering priority.
+
+> /dev/null: Discards tee's standard output (which normally echoes the written lines to the terminal) so your screen stays clean.
+
+<<'EOF' ... EOF: A here-document (heredoc) that feeds the exact text between EOF markers into tee. Using single quotes around 'EOF' prevents the shell from expanding variables, backticks, or special characters inside the block.
+
+PasswordAuthentication yes: The SSH server directive that allows password-based logins (as opposed to key-only authentication).
+
+******************************************************************
+
+sudo sshd -t
+
+sudo sshd -T | grep passwordauthentication
+-----
+Expected output passwordauthentication yes
+-----
+
+sudo systemctl reload sshd
+*****************************************
+sudo: Runs the command with root privileges, which are required to control system services.
+
+systemctl: The command-line utility used to inspect and manage services (units) under systemd.
+
+reload: Asks the running service to re-read its configuration files (such as /etc/ssh/sshd_config and files in /etc/ssh/sshd_config.d/) and apply changes while keeping the main daemon process and active sessions alive.
+
+sshd: The name of the OpenSSH server service unit (on some Debian/Ubuntu systems it may also be aliased or named ssh).
+**************************************
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure the script runs with root privileges
+if [[ "$EUID" -ne 0 ]]; then
+  echo "Please run with sudo: sudo bash $0"
+  exit 1
+fi
+
+# Prompt for the username and validate format
+read -r -p "Enter the new username (e.g., kiran or karan): " USERNAME
+
+if [[ -z "$USERNAME" ]]; then
+  echo "Error: Username cannot be empty."
+  exit 1
+fi
+
+if [[ ! "$USERNAME" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]]; then
+  echo "Error: Invalid Linux username '$USERNAME'. Use lowercase letters, digits, '_' or '-'."
+  exit 1
+fi
+
+# Create user if not already present
+if id "$USERNAME" &>/dev/null; then
+  echo "User '$USERNAME' already exists. Skipping useradd."
+else
+  useradd -m -s /bin/bash "$USERNAME"
+  echo "Created user '$USERNAME' with home '/home/$USERNAME' and shell '/bin/bash'."
+fi
+
+# Set password interactively for the user
+echo "Set a password for '$USERNAME':"
+passwd "$USERNAME"
+
+# Enable SSH password authentication via sshd drop-in config
+mkdir -p /etc/ssh/sshd_config.d
+cat <<'EOF' > /etc/ssh/sshd_config.d/00-password-auth.conf
+PasswordAuthentication yes
+EOF
+
+# Keep cloud-init from disabling password auth on future runs if cloud-init exists
+if [[ -d /etc/cloud/cloud.cfg.d ]]; then
+  cat <<'EOF' > /etc/cloud/cloud.cfg.d/99-enable-ssh-pwauth.cfg
+ssh_pwauth: true
+EOF
+fi
+
+# Validate sshd configuration before reloading
+sshd -t
+
+# Reload or restart sshd cleanly
+if systemctl is-active --quiet sshd; then
+  systemctl reload sshd
+elif systemctl is-active --quiet ssh; then
+  systemctl reload ssh || systemctl restart ssh
+else
+  systemctl restart sshd || systemctl restart ssh
+fi
+
+# Fetch EC2 public IP (IMDSv2 first, then IMDSv1, then external fallback)
+PUBLIC_IP=""
+TOKEN=$(curl -s -m 2 -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 60" || true)
+
+if [[ -n "$TOKEN" ]]; then
+  PUBLIC_IP=$(curl -s -m 2 -H "X-aws-ec2-metadata-token: $TOKEN" \
+    "http://169.254.169.254/latest/meta-data/public-ipv4" || true)
+fi
+
+if [[ -z "$PUBLIC_IP" ]]; then
+  PUBLIC_IP=$(curl -s -m 2 "http://169.254.169.254/latest/meta-data/public-ipv4" || true)
+fi
+
+if [[ -z "$PUBLIC_IP" ]]; then
+  PUBLIC_IP=$(curl -s -m 3 "https://checkip.amazonaws.com" | tr -d '[:space:]' || true)
+fi
+
+echo ""
+echo "Done! User '$USERNAME' is ready and SSH password authentication is enabled."
+if [[ -n "$PUBLIC_IP" ]]; then
+  echo "Public IP: $PUBLIC_IP"
+  echo "Open a new terminal and run: ssh ${USERNAME}@${PUBLIC_IP}"
+else
+  echo "Public IP: <not detected — check AWS Console>"
+  echo "Open a new terminal and run: ssh ${USERNAME}@<YOUR_PUBLIC_IP>"
+fi
