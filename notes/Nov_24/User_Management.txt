@@ -184,6 +184,9 @@ Now kiran can login by using this command
  ssh -i batch06keys ec2-user@54.172.62.39
  whoami --> ec2-user
  pwd --> /home/ec2-user
+ 
+ ===========================
+ User Creation
  sudo useradd -m -s /bin/bash kiran
  *****************
  sudo --> Runs the command as superuser (root). Creating user accounts modifies system files like /etc/passwd, /etc/shadow, and /home, which normal users cannot do without elevated privileges.
