@@ -329,3 +329,39 @@ else
   echo "Public IP: <not detected — check AWS Console>"
   echo "Open a new terminal and run: ssh ${USERNAME}@<YOUR_PUBLIC_IP>"
 fi
+
+=============================================================================
+
+chown; it will run at root level permissions only
+
+pcuser:x:29:
+tcpdump:x:72:
+screen:x:84:
+ec2-user:x:1000:
+suresh:x:1001:
+devops:x:1002:
+[ec2-user@ip-172-31-20-106 ~]$ sudo usermod -aG devops suresh
+[ec2-user@ip-172-31-20-106 ~]$ id sures
+id: ‘sures’: no such user
+[ec2-user@ip-172-31-20-106 ~]$ id suresh
+uid=1001(suresh) gid=1001(suresh) groups=1001(suresh),1002(devops)
+[ec2-user@ip-172-31-20-106 ~]$ chown suresh:sre -R aws/
+chown: invalid group: ‘suresh:sre’
+[ec2-user@ip-172-31-20-106 ~]$ ls -l
+total 4
+drwxr-xr-x. 2 ec2-user ec2-user   21 Dec  1 08:53 devops
+-rw-r--r--. 1 ec2-user ec2-user    0 Dec  1 08:52 sre.txt
+-rw-r--r--. 1 ec2-user ec2-user 2592 Dec  1 08:54 usercreation.sh
+[ec2-user@ip-172-31-20-106 ~]$ mkdir aws
+[ec2-user@ip-172-31-20-106 ~]$ cp sre.txt aws/
+[ec2-user@ip-172-31-20-106 ~]$ chown suresh:devops -R aws/
+chown: changing ownership of 'aws/sre.txt': Operation not permitted
+chown: changing ownership of 'aws/': Operation not permitted
+[ec2-user@ip-172-31-20-106 ~]$ sudo chown suresh:devops -R aws/
+[ec2-user@ip-172-31-20-106 ~]$ ls -l
+total 4
+drwxr-xr-x. 2 suresh   devops     21 Dec  1 09:01 aws
+drwxr-xr-x. 2 ec2-user ec2-user   21 Dec  1 08:53 devops
+-rw-r--r--. 1 ec2-user ec2-user    0 Dec  1 08:52 sre.txt
+-rw-r--r--. 1 ec2-user ec2-user 2592 Dec  1 08:54 usercreation.sh
+[ec2-user@ip-172-31-20-106 ~]$

@@ -1,0 +1,79 @@
+vim first.sh
+#!/usr/bin/env bash
+echo "Naveen"
+name=Ganta
+echo "Hi, Naveen $name"
+
+Variables:
+=======================
+in the above script --> name is variable and it is holding "Ganta"
+in order to print the value inside the variable we have to use echo and $<variable>
+
+sh first.sh
+output: Hi, Naveen Ganta
+=====================================
+******** if condition **********
+
+An if condition in a shell script evaluates a test expression or command and runs a block of code if the condition succeeds (returns an exit status of 0), closing the block with fi
+
+#!/usr/bin/env bash
+if [[ 5 -ne 0 ]]; then
+  echo "5 is not equal to 0"
+  exit 1
+fi
+
+#!/usr/bin/env bash
+num=5
+if [[ $num -ne 0 ]]; then
+  echo "5 is not equal to 0"
+  exit 1
+fi
+
+
+===================================
+read command
+
+#!/usr/bin/env bash
+read -r -p "Enter your number: " num
+
+============================================
+#!/usr/bin/env bash
+read -r -p "Enter your number: " num
+if [[ $num -ne 0 ]]; then
+  echo "$num is not equal to 0"
+  exit 1
+fi
+===========================================
+print today's date:
+
+#!/usr/bin/env bash
+echo "Hi Today's date is $(date)"
+
+#!/usr/bin/env bash
+read -r -p "Enter your number: " num
+if [[ $num -ne 0 ]]; then
+  echo "$num is not equal to 0"
+else
+  echo "$num is equal to 0"
+fi
+
+=================
+echo
+value
+variable
+read
+if
+else
+$<variable>
+conditions
+system variable $(date)
+
+
+#!/usr/bin/env bash
+name="Kiran"
+echo "Name is $name and date is $(date)"
+read -r -p "Enter your name: " name2
+echo "enter any name:"
+read name3
+echo "you entered $name3"
+echo "the names are $name $name2 $name3"
