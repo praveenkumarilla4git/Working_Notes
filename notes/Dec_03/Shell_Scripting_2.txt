@@ -1,0 +1,73 @@
+SHELL SCRIPTING: 
+####################shebang --> #!bin/bash/env bash
+#!bin/bash
+####################Comment: # This is a single line comment.
+####################Multi Line Comment
+<< comment
+This is
+a multi
+line comment
+comment
+
+#!/bin/bash
+# This is a comment: World of Salar
+<< comment
+This is
+a multi
+line comment
+comment
+
+name="salar"  # variable declaration
+echo "Name is $name" #$ --> vaule inside the variable can be retrieved using '$'
+
+################We can run/execute a Shell script in 2 ways one is sh <filename> or ./<filename>
+echo "Todays date is $(date)"
+
+Output:
+Name is salar
+Todays date is Thu Dec  3 01:52:12 UTC 2026
+
+Cat:
+name="Devaratha Raiser Salar"  # variable declaration
+echo "Enter the Name:"
+read username
+echo "Name is $name" #$ --> vaule inside the variable can be retrieved using '$'
+echo "You have entered the name: $username"
+echo "Todays date is $(date)"
+
+Addition of 2 numberrs:
+[ec2-user@ip-172-31-21-14 ~]$ cat add.sh
+read -p "Enter first Number to add " first
+read -p "Enter second Number to add " second
+echo "First Number you have entered is $first"
+echo "Second Number you have entered is $second"
+sum=$((first+second))
+echo "Sum of the first and second numbers you have entered are: $sum"
+
+
+
+#########################################
+[ec2-user@ip-172-31-21-14 ~]$ cat salar.sh
+#!/bin/bash
+read -p "Enter username: " username
+echo "You entered $username"
+sudo useradd -m $username
+echo "A new User added"
+[ec2-user@ip-172-31-21-14 ~]$
+
+####################Aruguments
+shell file with <filename>
+sh <filename> <arg1> <arg2>
+add2.sh 4 5 --> $0 = add2.sh ; $1 = 4; $2 = 5;
+echo first number you have entered is $1
+echo second number you have entered is $2
+first=$1
+second=$2
+sum=$((first+second))
+echo "The sum of the numbers you gave are $sum"
+
+
+
+
+
+
