@@ -1,0 +1,96 @@
+ -p = parent
+ in case you want to create new sre folder but you want to create the new sre folder inside several folders which are not created already then we can use -p with mkdir and create it in one shot.
+ mkdir -p /home/ec2-user/devsecops/devops/aws/sre
+ 
+ 8/2 = reminder 0 --> even number
+ 8%2 = gives reminder then check if it is giving 0 if yes then it is even number else it is odd
+ 
+ 
+ % 2 --> calculates the reminder
+ == 0 --> comparision with zerp; checks if the reminder is zero
+ if true condition
+ else (if false) condition
+ 
+===========================================
+ #!/bin/bash
+read -p "Enter a number: " number
+
+if ((number % 2 == 0))
+then
+        echo "$number is an Even number"
+else
+        echo "$number is an odd number"
+		
+=========================================
+with arguments
+#!/bin/bash
+number=$1
+
+if ((number % 2 == 0))
+then
+        echo "$number is an Even number"
+else
+        echo "$number is an odd number"
+fi
+
+===========================================
+Error Handling:
+When i have given even_args.sh kiran
+then it has printed out kiran is even.
+I dont want it to behave like that. It has to validate.
+It should highlight that user has given a wrong or invlid input.
+=================================================================
+[ec2-user@ip-172-31-30-101 shell_practice]$ cat even_args.sh
+#!/bin/bash
+
+number=$1
+
+if [[ -z "$number" ]]; then
+  echo "Error: number cannot be empty."
+  exit 1
+fi
+
+if ! [[ "$number" =~ ^[0-9]+$ ]]
+then
+        echo "Please enter a valid number"
+        exit 1
+fi
+
+
+
+if ((number % 2 == 0))
+then
+        echo "$number is an Even number"
+else
+        echo "$number is an odd number"
+fi
+[ec2-user@ip-172-31-30-101 shell_practice]$ sh even_args.sh 8
+8 is an Even number
+[ec2-user@ip-172-31-30-101 shell_practice]$ sh even_args.sh 10
+10 is an Even number
+[ec2-user@ip-172-31-30-101 shell_practice]$ sh even_args.sh kiran
+Please enter a valid number
+[ec2-user@ip-172-31-30-101 shell_practice]$
+
+$0 --> script filename
+$1 --> First argument
+$2 --> Second argument
+$# --> Total number of arguments
+$@ --> all arguments individually
+$* --> All arguments together
+
+
+[ec2-user@ip-172-31-30-101 shell_practice]$ cat arguments.sh
+echo "Script name: $0"
+echo "First argument: $1"
+echo "Second argument: $2"
+echo "Third Argument: $3"
+echo "Total number of arguments: $#"
+echo "All arguments: $@"
+echo "All arguments together: $*"
+
+
+
+
+
+ 

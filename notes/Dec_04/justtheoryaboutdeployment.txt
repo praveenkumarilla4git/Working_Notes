@@ -1,0 +1,98 @@
+What is the time in US now?
+10:40 PM
+
+Usual Deployments 
+IND 2 AM to 5 AM 
+
+Deployments
+IST 2 AM to 5 AM 
+7 PM hard stop
+
+BOFA
+banking business
+
+GLITCH
+6pc to 5.5pc 6.5 pc 
+deployment
+deployment window
+ideally the deployment window should be very less
+
+customers will be happy
+
+maintenence sms 
+
+2 AM customers website views takkuva untai
+deployment 2 AM
+
+coder
+deverloper
+dev team
+echo "Todays date is $(date)"
+echo "Today's date is $(date)"
+
+development machine test --> SUCCESS 50 dev
+QA machine test --> SUCCESS --> 100 testers | 50 dev
+User Acceptance Test machine test --> SUCCESS 100 testers
+PERFORMANCE machine test --> SUCCESS 100 testers + leadership --> SUCCESS
+PRE-PRODUCTION machine test --> SUCCESS
+Production machine end users or customers viewbale or accessed machines --> 2 AM 5 AM
+echo "Today's date is $(date)"
+
+As a DevOps Engineer we should not impact the end users frequently prior information less number vistis proximity deployment.
+
+
+Any task can be done by running a command
+touch <filename>
+whoami cd ls touch
+sudo chown, useradd
+
+useradd
+sudo useradd
+sudo <command>
+sudo su -
+# --> root user
+$ --> normal user ec2-user
+
+
+AWS Console
+EC2 Instance
+key pair 
+private key 
+public key (aws)
+
+Office
+DevOps
+new joinee
+laptop/machine
+user create
+kiran
+
+useradd kiran
+root user
+kiran
+---???? where is the password
+passwd kiran
+new password: devops123
+reenter password: devops123
+password created
+public ip
+username: kiran
+password: devops123
+try
+ssh kiran@52.90.161.132
+password
+devops123
+password work avvadu
+vim /etc/ssh/sshd_config
+passwordAuthentication no	--> it will not work
+passwordAuthentication yes --> then only it works
+try
+ssh kiran@publicipaddress
+password: devops123
+login success
+
+
+kiran --> username password
+
+
+
