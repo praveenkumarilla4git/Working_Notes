@@ -89,6 +89,55 @@ echo "Total number of arguments: $#"
 echo "All arguments: $@"
 echo "All arguments together: $*"
 
+=====================================
+#!/bin/bash
+echo "Using @"
+
+for value in "$@"
+do
+	echo "$value"
+done
+
+echo "Using *"
+
+for value in "$*"
+do
+	echo "$value"
+done
+
+**********
+[ec2-user@ip-172-31-24-239 ~]$ vi args_difference.sh
+[ec2-user@ip-172-31-24-239 ~]$ cat args_difference.sh
+#!/bin/bash
+echo "Using @"
+
+for value in "$@"
+do
+        echo "$value"
+done
+
+echo "Using *"
+
+for value in "$*"
+do
+        echo "$value"
+done
+[ec2-user@ip-172-31-24-239 ~]$ chmod +x args_difference.sh
+[ec2-user@ip-172-31-24-239 ~]$ ls
+args_difference.sh
+[ec2-user@ip-172-31-24-239 ~]$ sh args_difference.sh
+Using @
+Using *
+
+[ec2-user@ip-172-31-24-239 ~]$ bash args_difference.sh "Jenkins Pipeline" Terraform AWS
+Using @
+Jenkins Pipeline
+Terraform
+AWS
+Using *
+Jenkins Pipeline Terraform AWS
+[ec2-user@ip-172-31-24-239 ~]$
+
 
 
 
