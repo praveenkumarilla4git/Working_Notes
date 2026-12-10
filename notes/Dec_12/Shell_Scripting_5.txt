@@ -1,0 +1,191 @@
+Variables			declaration(=) accessing values ($variables)
+User input			read, read -p
+Arthmetic 			Addition, modulus(%)
+Conditions			if, else
+Programs			add, even odd, prime 
+Arguments 			filename.sh $1, $2...
+Arguments handling	$@, $*
+Loops				for while
+Loop Control		break, continue
+Logical Operators	||, && 
+case
+
+===================================
+case statement
+
+case "$variable" in pattern1)
+commands
+;;
+pattern2)
+commnads
+;;
+*)
+default commands
+;;
+esac
+
+
+bus
+hyderabad to Yanam via Amalapuram
+
+MGBS
+case $amalapuram
+You have to pay 535rs
+case $vijayawada
+You have to pay 353rs
+case Yanam
+You have to 635 rs
+default commands
+
+[ec2-user@ip-172-31-43-97 ~]$ cat menu.sh
+read -r -p "Enter our choice: " choice
+case "$choice" in
+        1)
+                date
+                ;;
+        2)
+                whoami
+                ;;
+        3)
+                pwd
+                ;;
+        4)
+                df -h
+                ;;
+        5)
+                echo "Exisitng.."
+                exit 0
+                ;;
+        *)
+                echo "Invalid Choice"
+                ;;
+esac
+
+
+*********************
+[ec2-user@ip-172-31-43-97 ~]$ bash menu.sh
+Enter our choice: 1
+Thu Dec 10 02:10:03 UTC 2026
+[ec2-user@ip-172-31-43-97 ~]$ bash menu.sh
+Enter our choice: 2
+ec2-user
+[ec2-user@ip-172-31-43-97 ~]$ bash menu.sh
+Enter our choice: 3
+/home/ec2-user
+[ec2-user@ip-172-31-43-97 ~]$ bash menu.sh
+Enter our choice: 4
+Filesystem        Size  Used Avail Use% Mounted on
+devtmpfs          4.0M     0  4.0M   0% /dev
+tmpfs             457M     0  457M   0% /dev/shm
+tmpfs             183M  444K  183M   1% /run
+efivarfs          128K  2.7K  121K   3% /sys/firmware/efi/efivars
+/dev/nvme0n1p1    8.0G  1.7G  6.3G  21% /
+tmpfs             457M     0  457M   0% /tmp
+/dev/nvme0n1p128   10M  1.3M  8.7M  13% /boot/efi
+tmpfs              92M     0   92M   0% /run/user/1000
+[ec2-user@ip-172-31-43-97 ~]$ bash menu.sh
+Enter our choice: 5
+Exisitng..
+[ec2-user@ip-172-31-43-97 ~]$ bash menu.sh
+Enter our choice: 6
+Invalid Choice
+[ec2-user@ip-172-31-43-97 ~]$ bash menu.sh
+Enter our choice: 100
+Invalid Choice
+
+Length of the String:
+#!/bin/bash
+name="DevOps Engineer"
+echo "Name:	$name"
+echo "Length:	${#name}"
+
+Production
+PRODUCTION
+pRODUCTIOn
+PRODUCTION
+
+#!/bin/bash
+
+environment="production"
+echo "${environment^^}"
+echo "${environment,,}"
+
+#!/bin/bash
+read -p "Enter application name: " app
+
+echo "Application: $app"
+echo "Length: ${#app}"
+echo "Uppercase: ${app^^}"
+echo "Lowercase: ${app,,}"
+ehco "Modified: ${app/app/APP}"
+
+#/bin/bash
+message="Welcome to Hyderabad"
+echo "$message"
+echo "${message/Hyderabad/Amalapuram}"
+
+[ec2-user@ip-172-31-43-97 ~]$ sh strings.sh
+Enter application name: java-app
+Application: java-app
+Length: 8
+Uppercase: JAVA-APP
+Lowercase: java-app
+Modified: java-SANKRANTI_ki_VASTHUNAM
+[ec2-user@ip-172-31-43-97 ~]$ cat strings.sh
+#!/bin/bash
+read -p "Enter application name: " app
+
+echo "Application: $app"
+echo "Length: ${#app}"
+echo "Uppercase: ${app^^}"
+echo "Lowercase: ${app,,}"
+echo "Modified: ${app/app/SANKRANTI_ki_VASTHUNAM}"
+[ec2-user@ip-172-31-43-97 ~]$
+
+
+===============
+Errors Codes
+1 - 255
+0 --> no errors
+ls
+echo$?
+example: 2 --> missing files or syntx errors ...
+example 127 --> command is wrong or command not found
+
+$? --> previous command state
+exit 0 --> no errors
+exit 1 --> some error
+
+
+100 lines
+10 lines echo$?
+
+====================
+
+vi file_check.sh
+
+[ec2-user@ip-172-31-43-97 ~]$ cat file_check.sh
+#!/bin/bash
+read -p "Enter filename or directory: " path
+
+if [ -f "$path" ]
+then
+        echo "It is regular file"
+
+elif [ -d "$path" ]
+then
+        echo "It is a directory"
+
+else
+        echo "Path does not exist"
+fi
+[ec2-user@ip-172-31-43-97 ~]$ sh file_check.sh
+Enter filename or directory: /home/ec2-user/testing/kite/working
+It is a directory
+[ec2-user@ip-172-31-43-97 ~]$
+
+
+/home/ec2-user/testing/kite/working/samaj.txt
+
+
+

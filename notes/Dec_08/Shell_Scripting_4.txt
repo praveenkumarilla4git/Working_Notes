@@ -128,3 +128,14 @@ if (( i == 3 || i == 6 ))
 then
 	continue
 fi
+
+Variables			declaration(=) accessing values ($variables)
+User input			read, read -p
+Arthmetic 			Addition, modulus(%)
+Conditions			if, else
+Programs			add, even odd, prime 
+Arguments 			filename.sh $1, $2...
+Arguments handling	$@, $*
+Loops				for while
+Loop Control		break, continue
+Logical Operators	||, && 
