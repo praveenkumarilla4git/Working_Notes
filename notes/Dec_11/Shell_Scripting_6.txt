@@ -1,0 +1,146 @@
+Bash:
+Check Application Status
+Check Disk Usage
+Check Memory
+Restart Services
+
+systemctl enable
+
+postgress --> Database
+enable --> If the Linux Machine is restarted then the Database will also be restarted automatically and brings the database into the previous state.
+
+systemctl start --> It start the Database Application
+systemctl stop --> It will stop the Database Application
+systemctl status --> It will show if the Database Application is in enable; start; stop
+systemctl restart --> It will stop and start again
+===================================================
+
+commands
+user --> 1st number
+user --> 2nd number
+user --> 3rd number
+add 1 2 3
+result
+
+if you are doing the same task multiple times
+you can do it by just calling a predefined FUNCTION.
+
+sequence of commands multiple times running and whenever we need.
+
+function_name() {
+	commands
+}
+
+vi functions.sh
+
+-----------------------
+#!/bin/bash
+
+greeting() {
+	echo "Welcome to Karthikeya Informatiks"
+}
+
+check_user() {
+	echo "Current User: $(whoami)"
+}
+
+check_disk() {
+	echo "Disk Utilization:"
+	df -h
+}
+
+greeting
+check_user
+check_disk
+
+ls --> 
+
+vi function_args.sh
+
+---------------------------
+#!/bin/bash
+greet() {
+	echo "Hello $1"
+	echo "You role is $2"
+}
+
+greet "$1" "$2"
+
+
+server_check.sh
+---------------
+#/bin/bash
+
+check_server() {
+	echo "Checking Server ..."
+	hostname
+	uptime
+	df -h /
+}
+check_server
+
+
+===============================
+name="Karthikeya" --> Variable
+services=("nginx" "jenkins" "docker" "tomcat") --> Array
+
+Arrays has "Index" and "Value"
+Index	Value
+0 		nginx
+1		jenkins
+2		docker
+3 		tomcat
+
+Access array elements
+#!/bin/bash
+
+services=("nginx" "jenkins" "docker" "tomcat")
+
+echo "First Service: ${services[0]}"
+echo "Second Service: ${services[1]}"
+
+echo "All Service: ${services[@]}"
+
+echo "Total Service: ${#services[@]}"
+
+
+===================================
+for in arrays:
+
+echo "List all services"
+
+for service in "${services[@]}"
+do
+	echo "Service: $service"
+done
+
+=====================
+#!/bin/bash
+
+services=("nginx" "jenkins" "docker" "tomcat" "sshd" "crond" "docker")
+
+echo "First Service: ${services[0]}"
+echo "Second Service: ${services[1]}"
+
+echo "All Service: ${services[@]}"
+
+echo "Total Service: ${#services[@]}"
+
+echo "List all services"
+
+for service in "${services[@]}"
+do
+        echo "Service: $service"
+		systemctl is-active "$service"
+done
+
+
+=======================================
+#!/bin/bash
+services=("sshd" "crond" "docker")
+
+for service in "${services[@]}"
+do
+	echo "Checking Service: $service"
+	systemctl is-active "$service"
+done
