@@ -56,6 +56,12 @@ local files --> local tracking or staging area --> git repo --> git --> Remote r
 git pull <git-url>
 
 
+Working_Notes folder --> git status --> red files which means they are untracked --> git add --> staging area --> Git Local Repository --> github --> git push
+
+github --> https url --> new floder --> git clone --> Working_Notes --> cd --> git pull
+
+dec13 git status --> red flies --> staging area --> git commit -m "useful message" --> git locl repo --> git push --> github 
+
 
 
 
