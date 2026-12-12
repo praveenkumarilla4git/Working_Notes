@@ -1,0 +1,461 @@
+# AWS EC2 – Linux User Creation & SSH Authentication
+
+## 1. Objective
+
+Create a new Linux user named `kiran` on an Amazon Linux 2023 EC2 instance and configure SSH public-key authentication.
+
+**Expected outcome:**
+- Create a Linux user.
+- Configure the user's home directory.
+- Create the `.ssh` directory.
+- Configure `authorized_keys`.
+- Set appropriate Linux permissions and ownership.
+- Connect remotely from a Windows machine using Git Bash and SSH.
+- Verify successful login as the new user.
+
+---
+
+## 2. Environment Details
+
+| Component | Configuration |
+|---|---|
+| Cloud Provider | AWS |
+| Service | Amazon EC2 |
+| Operating System | Amazon Linux 2023 |
+| Local Machine | Windows |
+| Terminal | Git Bash |
+| Authentication | SSH Public-Key Authentication |
+| SSH Port | 22 |
+| Linux Username | kiran |
+
+---
+
+## 3. Step 1 – Connect to EC2
+
+Connect to the EC2 instance using the existing administrative account and its private key.
+
+Example:
+
+```bash
+ssh -i ec2-key.pem ec2-user@YOUR_PUBLIC_IP
+```
+
+Verify the current user:
+
+```bash
+whoami
+```
+
+Expected output:
+
+```text
+ec2-user
+```
+
+---
+
+## 4. Step 2 – Switch to Root User
+
+Execute:
+
+```bash
+sudo su -
+```
+
+**Explanation:**
+- `sudo`: Executes with elevated privileges.
+- `su`: Switches the user.
+- `-`: Starts a login shell with the target user's environment.
+
+Verify:
+
+```bash
+whoami
+```
+
+Expected output:
+
+```text
+root
+```
+
+The terminal prompt generally changes from `$` to `#`.
+
+---
+
+## 5. Step 3 – Create a New Linux User
+
+Execute:
+
+```bash
+useradd -m kiran
+```
+
+**Explanation:**
+
+- `useradd`: Creates a new Linux account.
+- `-m`: Creates the user's home directory.
+- `kiran`: Username.
+
+The home directory will normally be:
+
+```text
+/home/kiran
+```
+
+Set a password:
+
+```bash
+passwd kiran
+```
+
+Verify user creation:
+
+```bash
+id kiran
+```
+
+Check the home directory:
+
+```bash
+ls -ld /home/kiran
+```
+
+---
+
+## 6. Step 4 – Navigate to the User's Home Directory
+
+```bash
+cd /home/kiran/
+```
+
+List all files, including hidden files:
+
+```bash
+ls -la
+```
+
+**Explanation:**
+
+- `ls`: Lists directory contents.
+- `-l`: Long listing format.
+- `-a`: Includes hidden files.
+
+Linux hidden files and directories generally begin with a dot (`.`).
+
+---
+
+## 7. Step 5 – Create the SSH Directory
+
+Execute:
+
+```bash
+mkdir .ssh
+```
+
+Navigate into it:
+
+```bash
+cd .ssh/
+```
+
+Verify:
+
+```bash
+pwd
+```
+
+Expected output:
+
+```text
+/home/kiran/.ssh
+```
+
+The `.ssh` directory stores SSH authentication and configuration information for the user.
+
+---
+
+## 8. Step 6 – Create authorized_keys
+
+Execute:
+
+```bash
+touch authorized_keys
+```
+
+Open the file:
+
+```bash
+vi authorized_keys
+```
+
+Paste the corresponding PUBLIC KEY generated on your Windows machine.
+
+Save and exit:
+
+1. Press `Esc`.
+2. Type `:wq`.
+3. Press Enter.
+
+**Important:**
+
+The authorized_keys file must contain the public key, not the private key.
+
+Example public key format:
+
+```text
+ssh-rsa AAAA... 
+```
+
+or
+
+```text
+ssh-ed25519 AAAA...
+```
+
+Never copy your private key into this file.
+
+---
+
+## 9. Step 7 – Configure SSH Directory Permissions
+
+Navigate to the home directory:
+
+```bash
+cd /home/kiran/
+```
+
+Set SSH directory permissions:
+
+```bash
+chmod 700 .ssh
+```
+
+**Explanation:**
+
+`chmod` changes file and directory permissions.
+
+700 means:
+
+- Owner: Read, Write, Execute.
+- Group: No permissions.
+- Others: No permissions.
+
+Set ownership:
+
+```bash
+chown -R kiran:kiran .ssh/
+```
+
+**Explanation:**
+
+- `chown`: Changes ownership.
+- `kiran:kiran`: Sets owner and group.
+- `-R`: Applies recursively.
+- `.ssh/`: Target directory.
+
+Set authorized_keys permissions:
+
+```bash
+chmod 600 .ssh/authorized_keys
+```
+
+600 means:
+
+- Owner: Read and Write.
+- Group: No permissions.
+- Others: No permissions.
+
+### Verify permissions
+
+```bash
+ls -ld /home/kiran/.ssh
+```
+
+Expected:
+
+```text
+drwx------ kiran kiran ... .ssh
+```
+
+Execute:
+
+```bash
+ls -l /home/kiran/.ssh/
+```
+
+Expected:
+
+```text
+-rw------- kiran kiran ... authorized_keys
+```
+
+---
+
+## 10. Step 8 – SSH Authentication from Windows
+
+Open another Git Bash terminal on your Windows machine.
+
+Navigate to the directory containing your private key:
+
+```bash
+cd ~/OneDrive/Documents/DevOps/Batch06/Working_Notes/keys
+```
+
+Connect to EC2:
+
+```bash
+ssh -i kiran kiran@YOUR_PUBLIC_IP
+```
+
+Here:
+
+- `ssh`: SSH client.
+- `-i kiran`: Specifies the private key file named kiran.
+- `kiran`: Linux username.
+- `YOUR_PUBLIC_IP`: Public IPv4 address of EC2.
+
+Replace the example IP with your actual EC2 public IP.
+
+**Important:** The private key filename can be different from the Linux username. If your local key file is still named `ramesh`, use that filename with the new username.
+
+---
+
+## 11. Step 9 – Verify Successful Authentication
+
+After connecting, the terminal should display an Amazon Linux welcome message.
+
+Verify the username:
+
+```bash
+whoami
+```
+
+Expected:
+
+```text
+kiran
+```
+
+Verify the home directory:
+
+```bash
+pwd
+```
+
+Expected:
+
+```text
+/home/kiran
+```
+
+Additional verification:
+
+```bash
+id
+hostname
+ls -la
+```
+
+**Successful outcome:** You are logged into the EC2 instance as Kiran without having to enter the Linux account password.
+
+---
+
+## 12. SSH Authentication – How It Works
+
+SSH public-key authentication uses a pair of cryptographic keys.
+
+### Windows Machine
+
+Private key:
+
+```text
+kiran
+```
+
+This key stays on your local machine and must remain confidential.
+
+### AWS EC2 Instance
+
+Public key:
+
+```text
+/home/kiran/.ssh/authorized_keys
+```
+
+The server checks whether the connecting client possesses the private key corresponding to an authorized public key.
+
+If authentication succeeds, SSH grants access to the Linux account.
+
+### Authentication Flow
+
+1. User initiates an SSH connection.
+2. SSH client identifies the requested private key.
+3. Server checks the public keys in authorized_keys.
+4. Cryptographic authentication takes place.
+5. Server grants access if authentication succeeds.
+
+---
+
+## 13. Important Commands – Quick Reference
+
+| Command | Purpose |
+|---|---|
+| `sudo su -` | Switch to root login shell |
+| `useradd -m kiran` | Create user with home directory |
+| `passwd kiran` | Set user password |
+| `id kiran` | Display user and group information |
+| `cd /home/kiran/` | Navigate to home directory |
+| `mkdir .ssh` | Create SSH directory |
+| `touch authorized_keys` | Create authorization file |
+| `vi authorized_keys` | Edit authorization file |
+| `chmod 700 .ssh` | Restrict SSH directory permissions |
+| `chmod 600 authorized_keys` | Restrict authorized_keys permissions |
+| `chown -R kiran:kiran .ssh/` | Change directory ownership |
+| `ls -la` | Display hidden files |
+| `whoami` | Display current username |
+| `pwd` | Display current directory |
+| `history` | Display command history |
+| `exit` | Exit current shell/session |
+
+---
+
+## 14. Troubleshooting Checklist
+
+If SSH authentication fails, check:
+
+1. Does the Linux user exist?
+2. Does `/home/kiran` exist?
+3. Does `/home/kiran/.ssh/authorized_keys` contain the correct public key?
+4. Does Kiran own the `.ssh` directory and authorized_keys?
+5. Are the permissions set correctly?
+6. Does the EC2 Security Group allow inbound SSH on port 22 from your current public IP?
+7. Are you using the matching private key on your Windows machine?
+8. Is the SSH server running?
+
+Useful diagnostic command:
+
+```bash
+ssh -v -i kiran kiran@YOUR_PUBLIC_IP
+```
+
+The `-v` option displays verbose SSH connection details.
+
+---
+
+## 15. Final Learning Outcomes
+
+By completing this practical exercise, we have covered:
+
+- Linux user creation.
+- Linux home directory management.
+- Root user and privilege escalation.
+- Hidden directories and files.
+- SSH directory structure.
+- Public-key and private-key authentication.
+- Linux ownership using chown.
+- Linux permissions using chmod.
+- Remote Linux access using SSH.
+- AWS EC2 Security Group fundamentals.
+
+**Practical milestone:** Successfully created a Linux user and established remote SSH access to an Amazon Linux 2023 EC2 instance using public-key authentication.
