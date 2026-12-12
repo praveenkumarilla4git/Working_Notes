@@ -1,0 +1,61 @@
+one developer
+one tester
+
+code.py
+tester has to get this code.py and run it and test it
+
+code.py --> tester
+
+code.py --> developer laptop
+tester laptop
+
+if developer puts code.py in one folder.
+folder --> shared floder
+shared floder access tester 
+
+developer and tester are in the call
+they have exchanged the views
+they have trasferred the file on the meeting chat
+
+
+dev --> leave 2 days
+tester --> 1 day after
+
+
+git
+dev --> git install
+tester --> git install
+github.com --> account
+
+git --> Version Controlled System
+code.py --> print "Hi lalitha"
+code.py --> print "Hi Lalitha" --> version 1
+code.py --> print "Hi $1" --> version 2
+
+saving the project code
+
+Normal Folder --> code --> normal save
+
+git add code.py
+normal folder --> git tracking/staging
+
+git commit --> git repository
+git commit -m "proper message"
+
+git push
+
+
+git hub
+
+link --> share 
+
+
+
+local files --> local tracking or staging area --> git repo --> git --> Remote repository
+
+git pull <git-url>
+
+
+
+
+
